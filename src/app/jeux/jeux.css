@@ -1,0 +1,260 @@
+:root {
+  --blue: #1e88ff;
+  --muted: #6b6b6b;
+  --bg: #f8f9fb;
+  --cell-border: #dfe7f6;
+  --cell-shadow: 0 6px 18px rgba(45,55,72,0.08);
+}
+
+.topbar{
+  background-color: rgb(86, 86, 249);
+  color: rgb(255, 255, 255);
+  padding: 10px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:600;
+}
+
+.brand { font-size:14px; }
+.login-link { color: rgb(255, 255, 255); text-decoration:none; font-size:13px; }
+
+.login-page{
+  display:flex;
+  justify-content:center;
+  padding:24px;
+}
+
+.login-card{
+  background:white;
+  padding:24px;
+  width:520px;
+  max-width:95%;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  border-radius:4px;
+}
+
+.login-card h1{ margin:0 0 16px 0; font-size:28px; }
+.login-button{ margin-top:16px; font-size:13px; background-color:rgb(62, 62, 190); border:none; cursor:pointer; padding:8px 12px; color:white; border-radius:3px; }
+
+.field-label{ display:block; margin-top:12px; color:var(--muted); font-size:13px; }
+.input{
+  width:100%;
+  padding:8px 10px;
+  margin-top:6px;
+  border:1px solid #ddd;
+  border-radius:3px;
+  box-sizing:border-box;
+  font-size:14px;
+}
+
+.field{ position:relative; }
+
+.input.invalid{
+  border-color:#b00020;
+  background-color:#fff7f7;
+}
+
+/* small circular error icon on the right inside the input area */
+.error-icon{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  border:1px solid #b00020;
+  color:#b00020;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  background:white;
+  font-weight:700;
+}
+
+.btn{
+  margin-top:12px;
+  background:var(--blue);
+  color:white;
+  padding:8px 12px;
+  border:none;
+  border-radius:3px;
+  cursor:pointer;
+}
+
+.btn[disabled]{ opacity:0.5; cursor:default; }
+
+.validation{
+  color:#b00020;
+  margin-top:6px;
+  font-size:13px;
+}
+
+.topbar .logout-button{
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.18);
+  padding:6px 10px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* confirmation modal */
+.confirm-overlay{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.35);
+  z-index:50;
+}
+
+.confirm-box{
+  background:#fff;
+  padding:18px;
+  border-radius:6px;
+  width:320px;
+  box-shadow:0 6px 24px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.confirm-text{
+  margin:0 0 12px 0;
+  font-size:16px;
+  color:#222;
+}
+
+.confirm-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.btn.cancel{
+  background-color:#ff0000;
+  color:#ffffff;
+  padding:8px 12px;
+  border-radius:4px;
+  border:none;
+  cursor:pointer;
+}
+
+.btn.oui{
+  background-color:#00ec47;
+  color:#fff;
+  padding:8px 12px;
+  border-radius:4px;
+  border:none;
+  cursor:pointer;
+}
+
+/* grid */
+.size-controls{
+  display:flex;
+  gap:24px;
+  justify-content:center;
+  align-items:center;
+  margin:18px 0;
+}
+
+.size-input{
+  width:60px;
+  padding:6px;
+  margin-left:8px;
+  border:1px solid #c8b8c7;
+  border-radius:4px;
+  text-align:center;
+}
+
+.grid{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+  margin-top:18px;
+}
+
+.grid-row{
+  display:flex;
+  gap:18px;
+  align-items:stretch;
+}
+
+.grid-cell{
+  width:120px;
+  height:120px; /* make cells larger and square */
+  min-width:80px;
+  border-radius:12px;
+  box-sizing:border-box;
+  cursor:pointer;
+  border: 2px solid ;
+  box-shadow: var(--cell-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.grid-cell::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.grid-cell:hover{
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(45,55,72,0.12);
+  border-color: rgba(90,103,216,0.45);
+}
+
+.grid-cell:active{
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* visible color label on hover */
+.grid-cell .cell-overlay{
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+.grid-cell:hover .cell-overlay{
+  opacity: 1;
+}
+
+/* reuse confirm-overlay/confirm-box styles already present, but ensure color-input style */
+.color-input{
+  display:block;
+  margin:12px auto;
+  width:64px;
+  height:40px;
+  border:none;
+  background:transparent;
+}
+
+/* responsive: make cells larger on wider screens and slightly smaller on narrow screens */
+@media (min-width: 900px) {
+  .grid-cell{ width:140px; height:140px; min-width:100px; }
+}
+
+@media (max-width: 520px) {
+  .grid-row{ gap:12px; }
+  .grid-cell{ width:86px; height:86px; min-width:64px; border-radius:10px; }
+}

@@ -1,0 +1,54 @@
+<nav class="topbar">
+  <div class="brand">Color game</div>
+  <p class="nav-email"><strong class="padding">{{ email }}</strong></p>
+  <button class="logout-button" (click)="showLogoutConfirm()">Logout</button>
+</nav>
+
+<main class="login-page">
+  <section class="login-card">
+
+    <div class="size-controls">
+      <label>Nombre de lignes
+        <input type="number" min="1" [(ngModel)]="rows" (change)="onSizeChange()" class="size-input" />
+      </label>
+      <label>Nombre de colonnes
+        <input type="number" min="1" [(ngModel)]="cols" (change)="onSizeChange()" class="size-input" />
+      </label>
+    </div>
+
+    <div class="grid" *ngIf="grid.length">
+      <div class="grid-row" *ngFor="let row of grid; let r = index">
+        <input
+          class="grid-cell"
+          *ngFor="let cell of row; let c = index"
+          readonly
+          (click)="openColorPicker(r, c, $event)"
+          [ngStyle]="{'background-color': cell.color}"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- color picker modal -->
+  <div *ngIf="showColorPicker" class="confirm-overlay">
+    <div class="confirm-box">
+      <p class="confirm-text">Choisissez une couleur pour la case</p>
+      <input type="color" [(ngModel)]="tempColor" class="color-input" />
+      <div class="confirm-actions">
+        <button class="btn cancel" (click)="cancelColor()">Annuler</button>
+        <button class="btn oui"  (click)="confirmColor()">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- logout confirmation modal -->
+  <div *ngIf="showLogout" class="confirm-overlay">
+    <div class="confirm-box">
+      <p class="confirm-text">Voulez-vous vraiment ce déconnecter ?</p>
+      <div class="confirm-actions">
+        <button class="btn cancel" (click)="cancelLogout()">Annuler</button>
+        <button class="btn oui" (click)="confirmLogout()">Oui</button>
+      </div>
+    </div>
+  </div>
+</main>

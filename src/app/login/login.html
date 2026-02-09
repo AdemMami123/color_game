@@ -1,0 +1,94 @@
+<nav class="topbar">
+    <div class="brand">🎮 Color Game</div>
+</nav>
+
+<main class="login-page">
+  <div class="container">
+    
+    <div class="branding-section">
+      <div class="logo-circle">🎨</div>
+      <h2 class="branding-title">{{ isRegistering ? 'Create Account' : 'Welcome Back' }}</h2>
+      <p class="branding-subtitle">
+        {{ isRegistering 
+          ? 'Join and start playing amazing color games' 
+          : 'Sign in to your account to continue' }}
+      </p>
+    </div>
+
+    
+    <section class="form-section">
+      <div class="form-header">
+        <h1>{{ isRegistering ? 'Register' : 'Sign In' }}</h1>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label class="field-label">Email Address</label>
+        <div class="field">
+          <span class="field-icon">✉️</span>
+          <input
+            type="email"
+            name="Email"
+            required
+            [(ngModel)]="email"
+            placeholder="name@example.com"
+            class="input"
+            [class.invalid]="submitted && !emailValid"
+            aria-label="email"
+          />
+        </div>
+        <div *ngIf="submitted && !emailValid" class="validation-error">
+          <span class="error-indicator">⚠</span> Please enter a valid email address
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label class="field-label">Password</label>
+        <div class="field">
+          <span class="field-icon">🔒</span>
+          <input
+            type="password"
+            name="password"
+            required
+            [(ngModel)]="password"
+            placeholder="At least 5 characters"
+            class="input"
+            [class.invalid]="submitted && !passwordValid"
+            aria-label="password"
+          />
+        </div>
+        <div *ngIf="submitted && !passwordValid" class="validation-error">
+          <span class="error-indicator">⚠</span> Password must be at least 5 characters
+        </div>
+      </div>
+
+      
+      <div *ngIf="loginError" class="validation-error global-error">
+        <span class="error-indicator">✕</span> {{ loginError }}
+      </div>
+
+      
+      <button 
+        (click)="isRegistering ? register() : login()" 
+        class="btn-primary"
+        [disabled]="submitted && !isValid"
+      >
+        {{ isRegistering ? 'Create Account' : 'Sign In' }}
+      </button>
+
+      
+      <div class="form-footer">
+        <p class="toggle-text">
+          {{ isRegistering ? 'Already have an account?' : "Don't have an account?" }}
+          <button 
+            (click)="toggleRegister()" 
+            class="toggle-link"
+          >
+            {{ isRegistering ? 'Sign In' : 'Register Now' }}
+          </button>
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
